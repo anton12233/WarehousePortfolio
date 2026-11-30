@@ -1,0 +1,37 @@
+# Локальная разработка. Пароли ниже только для этого compose, не для других окружений.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: stockhold
+      POSTGRES_PASSWORD: stockhold_local
+      POSTGRES_DB: stockhold
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockhold -d stockhold"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: stockhold
+      RABBITMQ_DEFAULT_PASS: stockhold_local
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
