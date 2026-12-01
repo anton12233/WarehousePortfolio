@@ -1,0 +1,14 @@
+**/.git
+**/.vs
+**/.vscode
+**/.idea
+**/bin
+**/obj
+**/*.user
+**/*.suo
+**/.docs
+**/README.md
+**/*.md
+docker-compose*.yml
+**/.DS_Store
+**/Thumbs.db
